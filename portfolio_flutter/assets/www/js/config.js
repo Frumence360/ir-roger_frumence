@@ -1,12 +1,13 @@
 /**
- * Configuration centralisée du portfolio
+ * Configuration centralisée du portfolio - Ir Frumence
  * Modifiez uniquement ce fichier pour personnaliser votre portfolio.
+ *
+ * Formspree : https://formspree.io → Créez un formulaire gratuit, copiez l'ID
  */
 const CONFIG = {
-  // Formspree : créez un formulaire sur https://formspree.io et collez l'ID ici
   formspreeId: 'YOUR_FORM_ID',
 
-  // Liens de vos projets [démo en ligne, code source GitHub]
+  // [démo en ligne, code source GitHub]
   projects: [
     {
       demo: 'https://example.com/ecommerce',

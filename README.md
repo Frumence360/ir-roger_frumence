@@ -27,7 +27,7 @@ portfolio/
 
 ## Lancer le site web
 
-Ouvrez `index.html` dans un navigateur, ou utilisez un serveur local :
+Double-cliquez sur `lance-portfolio.bat` ou ouvrez `index.html` dans un navigateur. Pour un serveur local :
 
 ```bash
 # Avec Python
