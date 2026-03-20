@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+portfolio-apk/app/build/
+portfolio-apk/build/
+portfolio_flutter/build/
+*.apk
+*.aab
+*.idsig
+
+# Secrets (ne jamais committer)
+*.jks
+*.keystore
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter
+portfolio_flutter/.dart_tool/
+portfolio_flutter/.packages
+portfolio_flutter/pubspec.lock
+
+# Gradle
+.gradle/
+portfolio-apk/.gradle/

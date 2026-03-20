@@ -1,0 +1,148 @@
+// Appliquer la configuration (js/config.js)
+(function applyConfig() {
+  if (typeof CONFIG === 'undefined') return;
+  const form = document.getElementById('contact-form');
+  if (form && CONFIG.formspreeId && CONFIG.formspreeId !== 'YOUR_FORM_ID') {
+    form.action = `https://formspree.io/f/${CONFIG.formspreeId}`;
+  }
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    if (CONFIG.projects && CONFIG.projects[i]) {
+      const demo = card.querySelector('[data-project-demo]');
+      const repo = card.querySelector('[data-project-repo]');
+      if (demo) {
+        demo.href = CONFIG.projects[i].demo;
+        demo.target = '_blank';
+        demo.rel = 'noopener';
+      }
+      if (repo) {
+        repo.href = CONFIG.projects[i].repo;
+        repo.target = '_blank';
+        repo.rel = 'noopener';
+      }
+    }
+  });
+})();
+
+// Menu hamburger
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+// Fermer le menu quand on clique sur un lien
+document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    });
+});
+
+// Animation au scroll
+window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+    } else {
+        navbar.style.backgroundColor = '#fff';
+        navbar.style.backdropFilter = 'none';
+    }
+});
+
+// Gestion du formulaire de contact (Formspree)
+const contactForm = document.getElementById('contact-form');
+
+contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!contactForm.action || contactForm.action === '#' || (typeof CONFIG !== 'undefined' && CONFIG.formspreeId === 'YOUR_FORM_ID')) {
+        alert('Configurez votre ID Formspree dans js/config.js (formspree.io)');
+        return;
+    }
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    try {
+        const formData = new FormData(contactForm);
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            alert('Merci pour votre message ! Je vous répondrai dans les plus brefs délais.');
+            contactForm.reset();
+        } else {
+            const data = await response.json();
+            throw new Error(data.error || 'Erreur lors de l\'envoi');
+        }
+    } catch (err) {
+        alert('Une erreur est survenue. Veuillez réessayer ou m\'écrire directement à rogerfrumence@gmail.com');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});
+
+// Animation des barres de progression
+const skillCards = document.querySelectorAll('.skill-card');
+
+const animateProgressBars = () => {
+    skillCards.forEach(card => {
+        const progressBar = card.querySelector('.progress');
+        const progressWidth = progressBar.style.width;
+
+        // Réinitialiser la largeur à 0 puis l'animer
+        progressBar.style.width = '0';
+
+        setTimeout(() => {
+            progressBar.style.width = progressWidth;
+        }, 100);
+    });
+};
+
+// Observer pour détecter quand la section compétences est visible
+const skillsSection = document.querySelector('#competences');
+let animated = false;
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !animated) {
+            animateProgressBars();
+            animated = true;
+        }
+    });
+}, { threshold: 0.5 });
+
+observer.observe(skillsSection);
+
+// Animation d'apparition des cartes de projets
+const projectCards = document.querySelectorAll('.project-card');
+
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const projectObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+projectCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s, transform 0.5s';
+    projectObserver.observe(card);
+});
