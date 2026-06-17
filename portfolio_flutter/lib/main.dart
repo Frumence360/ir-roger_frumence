@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'config.dart';
+
 void main() {
   runApp(const PortfolioApp());
 }
@@ -47,6 +49,19 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
   }
 
   Future<void> _loadPortfolio() async {
+    final url = portfolioUrl.trim();
+    if (url.isNotEmpty) {
+      try {
+        await _controller.loadRequest(Uri.parse(url));
+      } catch (_) {
+        await _loadLocal();
+      }
+    } else {
+      await _loadLocal();
+    }
+  }
+
+  Future<void> _loadLocal() async {
     const baseUrl = 'file:///android_asset/flutter_assets/assets/www/';
     final html = await rootBundle.loadString('assets/www/index.html');
     await _controller.loadHtmlString(html, baseUrl: baseUrl);

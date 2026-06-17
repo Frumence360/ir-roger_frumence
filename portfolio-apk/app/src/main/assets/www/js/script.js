@@ -1,6 +1,18 @@
 // Appliquer la configuration (js/config.js)
 (function applyConfig() {
   if (typeof CONFIG === 'undefined') return;
+
+  function setProjectLink(link, url) {
+    if (!link) return;
+    const hasUrl = typeof url === 'string' && url.trim() && url.trim() !== '#';
+    link.style.display = hasUrl ? '' : 'none';
+    if (hasUrl) {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }
+
   const form = document.getElementById('contact-form');
   if (form && CONFIG.formspreeId && CONFIG.formspreeId !== 'YOUR_FORM_ID') {
     form.action = `https://formspree.io/f/${CONFIG.formspreeId}`;
@@ -9,16 +21,8 @@
     if (CONFIG.projects && CONFIG.projects[i]) {
       const demo = card.querySelector('[data-project-demo]');
       const repo = card.querySelector('[data-project-repo]');
-      if (demo) {
-        demo.href = CONFIG.projects[i].demo;
-        demo.target = '_blank';
-        demo.rel = 'noopener';
-      }
-      if (repo) {
-        repo.href = CONFIG.projects[i].repo;
-        repo.target = '_blank';
-        repo.rel = 'noopener';
-      }
+      setProjectLink(demo, CONFIG.projects[i].demo);
+      setProjectLink(repo, CONFIG.projects[i].repo);
     }
   });
 })();

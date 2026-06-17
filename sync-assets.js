@@ -17,7 +17,8 @@ const FILES = [
   'index.html',
   'css/style.css',
   'js/script.js',
-  'js/config.js'
+  'js/config.js',
+  'js/loader.js'
 ];
 
 const DIRS = ['css', 'js', 'images'];

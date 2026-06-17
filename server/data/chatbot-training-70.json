@@ -1,0 +1,492 @@
+[
+  {
+    "id": 1,
+    "category": "À Propos",
+    "question": "Qui est Ir Frumence ?",
+    "synonymes": ["Présentez-vous", "Qui êtes-vous ?", "Parlez-moi de vous"],
+    "response": "Je suis Ir Frumence, administrateur réseaux et développeur full stack basé à Kolwezi, en RDC. J'interviens sur des projets web, des dashboards, des interfaces modernes et des sujets d'infrastructure réseau."
+  },
+  {
+    "id": 2,
+    "category": "À Propos",
+    "question": "Quel est votre métier ?",
+    "synonymes": ["Que faites-vous dans la vie ?", "Votre profession", "Votre domaine"],
+    "response": "Mon métier se situe à l'intersection du développement web et de l'administration réseau. Je conçois des solutions numériques utiles, maintenables et adaptées aux besoins réels des clients."
+  },
+  {
+    "id": 3,
+    "category": "À Propos",
+    "question": "Depuis combien de temps travaillez-vous dans la tech ?",
+    "synonymes": ["Votre expérience", "Combien d'années d'expérience ?", "Depuis quand développez-vous ?"],
+    "response": "J'ai plus de 3 ans d'expérience sur des projets mêlant développement web, interfaces, dashboards et infrastructure réseau."
+  },
+  {
+    "id": 4,
+    "category": "À Propos",
+    "question": "Où êtes-vous basé ?",
+    "synonymes": ["Votre localisation", "Vous êtes dans quelle ville ?", "Dans quel pays travaillez-vous ?"],
+    "response": "Je suis basé à Kolwezi, en République Démocratique du Congo. Je peux toutefois collaborer à distance avec des clients dans d'autres régions ou pays."
+  },
+  {
+    "id": 5,
+    "category": "À Propos",
+    "question": "Travaillez-vous uniquement en présentiel ?",
+    "synonymes": ["Travail à distance", "Remote", "Pouvez-vous travailler en ligne ?"],
+    "response": "Non. Je peux travailler à distance sur de nombreux projets, notamment en développement web, audit, support technique, maintenance et accompagnement."
+  },
+  {
+    "id": 6,
+    "category": "Services",
+    "question": "Quels services proposez-vous ?",
+    "synonymes": ["Que proposez-vous ?", "Vos services", "Dans quoi pouvez-vous aider ?"],
+    "response": "Je propose le développement de sites web et d'applications, la conception d'interfaces, la création de dashboards, l'administration réseau, la sécurisation d'infrastructures et l'accompagnement technique sur des projets existants."
+  },
+  {
+    "id": 7,
+    "category": "Services",
+    "question": "Faites-vous des sites vitrines ?",
+    "synonymes": ["Site vitrine", "Site de présentation", "Site pour entreprise"],
+    "response": "Oui. Je peux créer des sites vitrines modernes, responsives, rapides et adaptés à l'image de votre activité ou de votre entreprise."
+  },
+  {
+    "id": 8,
+    "category": "Services",
+    "question": "Pouvez-vous créer un portfolio professionnel ?",
+    "synonymes": ["Créer un portfolio", "Portfolio personnel", "Site de présentation personnelle"],
+    "response": "Oui. Je peux concevoir un portfolio professionnel pour mettre en valeur votre profil, vos projets, vos compétences et vos coordonnées de contact."
+  },
+  {
+    "id": 9,
+    "category": "Services",
+    "question": "Développez-vous des applications web ?",
+    "synonymes": ["Application web", "Web app", "Plateforme web"],
+    "response": "Oui. Je peux développer des applications web adaptées à vos besoins, avec interface utilisateur, logique métier, gestion des données et intégration d'API."
+  },
+  {
+    "id": 10,
+    "category": "Services",
+    "question": "Pouvez-vous refaire un site déjà existant ?",
+    "synonymes": ["Refonte de site", "Améliorer un ancien site", "Moderniser un site"],
+    "response": "Oui. Je peux reprendre un site existant pour améliorer le design, la performance, la structure du code, la responsivité et l'expérience utilisateur."
+  },
+  {
+    "id": 11,
+    "category": "Services",
+    "question": "Faites-vous du développement sur mesure ?",
+    "synonymes": ["Solution sur mesure", "Projet personnalisé", "Développement personnalisé"],
+    "response": "Oui. Je privilégie les solutions adaptées au besoin réel du client plutôt que les approches génériques. Chaque projet peut être ajusté selon les objectifs, le budget et les contraintes techniques."
+  },
+  {
+    "id": 12,
+    "category": "Services",
+    "question": "Travaillez-vous aussi sur des tableaux de bord ?",
+    "synonymes": ["Dashboard", "Tableau de bord", "Visualisation de données"],
+    "response": "Oui. Je peux concevoir des dashboards analytiques avec graphiques, filtres, indicateurs et vues adaptées au suivi d'activité ou à la prise de décision."
+  },
+  {
+    "id": 13,
+    "category": "Compétences",
+    "question": "Quelles technologies utilisez-vous ?",
+    "synonymes": ["Votre stack", "Technologies maîtrisées", "Quels outils utilisez-vous ?"],
+    "response": "Je travaille notamment avec HTML, CSS, JavaScript, React, Node.js et Python. J'utilise aussi des outils comme Express.js, PostgreSQL, MongoDB, Git et Docker selon le contexte du projet."
+  },
+  {
+    "id": 14,
+    "category": "Compétences",
+    "question": "Faites-vous du frontend ?",
+    "synonymes": ["Développement frontend", "Interface utilisateur", "UI frontend"],
+    "response": "Oui. Je peux concevoir et développer des interfaces claires, responsives et modernes, avec une attention particulière à l'ergonomie et à la performance."
+  },
+  {
+    "id": 15,
+    "category": "Compétences",
+    "question": "Faites-vous du backend ?",
+    "synonymes": ["Développement backend", "Serveur", "API backend"],
+    "response": "Oui. Je peux intervenir sur des API, la logique serveur, la gestion des données, l'authentification et l'intégration entre frontend et backend."
+  },
+  {
+    "id": 16,
+    "category": "Compétences",
+    "question": "Pouvez-vous intégrer une API externe ?",
+    "synonymes": ["Intégration API", "Brancher une API", "Consommer une API"],
+    "response": "Oui. Je peux intégrer des API tierces pour la messagerie, le paiement, l'authentification, les données métier ou d'autres besoins spécifiques."
+  },
+  {
+    "id": 17,
+    "category": "Compétences",
+    "question": "Travaillez-vous avec des bases de données ?",
+    "synonymes": ["Base de données", "Database", "Gestion de données"],
+    "response": "Oui. Je peux travailler avec des bases comme PostgreSQL ou MongoDB selon la nature du projet et les besoins de stockage ou d'analyse."
+  },
+  {
+    "id": 18,
+    "category": "Compétences",
+    "question": "Pouvez-vous corriger un bug dans un projet existant ?",
+    "synonymes": ["Débogage", "Fix bug", "Correction de problème technique"],
+    "response": "Oui. Je peux analyser un projet existant, identifier les causes d'un bug et proposer une correction propre et durable."
+  },
+  {
+    "id": 19,
+    "category": "Compétences",
+    "question": "Pouvez-vous optimiser les performances d'un site ?",
+    "synonymes": ["Améliorer la vitesse", "Optimisation performance", "Site lent"],
+    "response": "Oui. Je peux intervenir sur la performance front et back, le chargement des ressources, la structure du code et l'optimisation générale de l'expérience utilisateur."
+  },
+  {
+    "id": 20,
+    "category": "Compétences",
+    "question": "Prenez-vous en compte l'accessibilité ?",
+    "synonymes": ["Accessibilité web", "WCAG", "Site accessible"],
+    "response": "Oui. J'accorde de l'importance à la lisibilité, à la structure, à la navigation et aux bonnes pratiques d'accessibilité pour améliorer l'expérience de tous les utilisateurs."
+  },
+  {
+    "id": 21,
+    "category": "Projets",
+    "question": "Quels types de projets avez-vous déjà réalisés ?",
+    "synonymes": ["Vos réalisations", "Exemples de projets", "Portfolio projets"],
+    "response": "J'ai travaillé sur des projets comme un portfolio professionnel, une application e-commerce, un dashboard analytique et des missions liées à l'administration réseau et à la sécurisation d'infrastructures."
+  },
+  {
+    "id": 22,
+    "category": "Projets",
+    "question": "Avez-vous déjà développé un site e-commerce ?",
+    "synonymes": ["Projet e-commerce", "Boutique en ligne", "Site de vente"],
+    "response": "Oui. J'ai déjà travaillé sur une application e-commerce incluant une interface de présentation, une logique de commande et une expérience adaptée aux écrans mobiles et desktop."
+  },
+  {
+    "id": 23,
+    "category": "Projets",
+    "question": "Avez-vous déjà développé un dashboard ?",
+    "synonymes": ["Tableau de bord", "Dashboard analytique", "Projet analytics"],
+    "response": "Oui. J'ai déjà conçu un dashboard analytique avec visualisation de données, indicateurs et interface pensée pour faciliter le suivi d'activité."
+  },
+  {
+    "id": 24,
+    "category": "Projets",
+    "question": "Pouvez-vous montrer un exemple de projet similaire au mien ?",
+    "synonymes": ["Projet similaire", "Exemple proche", "Référence de projet"],
+    "response": "Je peux présenter des projets ou des cas proches dans mon portfolio, puis expliquer comment adapter une solution à votre propre contexte. Le plus simple est de décrire votre besoin pour comparer."
+  },
+  {
+    "id": 25,
+    "category": "Projets",
+    "question": "Pouvez-vous travailler sur un projet déjà commencé par une autre personne ?",
+    "synonymes": ["Reprendre un projet existant", "Continuer un projet", "Projet déjà entamé"],
+    "response": "Oui. Je peux reprendre un projet existant après une phase de compréhension du code, de l'architecture et des objectifs, puis proposer une suite de travail claire."
+  },
+  {
+    "id": 26,
+    "category": "E-commerce",
+    "question": "Pouvez-vous créer une boutique en ligne complète ?",
+    "synonymes": ["Créer un e-commerce", "Site marchand", "Boutique en ligne complète"],
+    "response": "Oui. Une boutique en ligne peut inclure le catalogue, les fiches produits, le panier, le paiement, la gestion des commandes et une interface d'administration selon le périmètre souhaité."
+  },
+  {
+    "id": 27,
+    "category": "E-commerce",
+    "question": "Pouvez-vous intégrer un système de paiement ?",
+    "synonymes": ["Paiement en ligne", "Intégration paiement", "Passerelle de paiement"],
+    "response": "Oui. Je peux intégrer un système de paiement, sous réserve de choisir la solution adaptée à votre pays, votre activité et les contraintes techniques du projet."
+  },
+  {
+    "id": 28,
+    "category": "E-commerce",
+    "question": "Pouvez-vous gérer un panier et des commandes ?",
+    "synonymes": ["Panier", "Gestion des commandes", "Commande client"],
+    "response": "Oui. Je peux mettre en place un parcours d'achat avec panier, validation, suivi de commande et logique adaptée à votre activité."
+  },
+  {
+    "id": 29,
+    "category": "E-commerce",
+    "question": "Un site e-commerce peut-il être responsive ?",
+    "synonymes": ["E-commerce mobile", "Boutique responsive", "Site marchand sur téléphone"],
+    "response": "Oui. Un site e-commerce doit fonctionner correctement sur téléphone, tablette et ordinateur, et je prends cet aspect en compte dès la conception."
+  },
+  {
+    "id": 30,
+    "category": "Réseaux",
+    "question": "Faites-vous de l'administration réseau ?",
+    "synonymes": ["Administration réseaux", "Gestion réseau", "Support réseau"],
+    "response": "Oui. J'interviens sur l'installation, la configuration, la sécurisation, l'audit et la maintenance d'infrastructures réseau."
+  },
+  {
+    "id": 31,
+    "category": "Réseaux",
+    "question": "Pouvez-vous sécuriser une infrastructure réseau ?",
+    "synonymes": ["Sécurité réseau", "Sécurisation d'infrastructure", "Audit de sécurité réseau"],
+    "response": "Oui. Je peux intervenir sur les bonnes pratiques de sécurité, les pare-feu, les accès, les VPN, la configuration et l'audit de l'infrastructure."
+  },
+  {
+    "id": 32,
+    "category": "Réseaux",
+    "question": "Travaillez-vous sur les serveurs et les VPN ?",
+    "synonymes": ["Configuration serveur", "VPN", "Serveurs réseau"],
+    "response": "Oui, selon les besoins du projet. Je peux intervenir sur la configuration de serveurs, les accès distants, les VPN et certains aspects d'infrastructure."
+  },
+  {
+    "id": 33,
+    "category": "Réseaux",
+    "question": "Pouvez-vous faire un audit réseau ?",
+    "synonymes": ["Audit infrastructure", "Audit IT", "Diagnostic réseau"],
+    "response": "Oui. Je peux réaliser un audit pour repérer les points faibles, les problèmes de configuration, les risques de sécurité et les pistes d'amélioration."
+  },
+  {
+    "id": 34,
+    "category": "Processus",
+    "question": "Comment se déroule votre manière de travailler ?",
+    "synonymes": ["Votre processus", "Méthode de travail", "Comment travaillez-vous ?"],
+    "response": "Je commence généralement par comprendre le besoin, les objectifs et les contraintes. Ensuite je propose une approche, une priorisation, un périmètre clair et une exécution structurée avec retours réguliers."
+  },
+  {
+    "id": 35,
+    "category": "Processus",
+    "question": "Commencez-vous par une analyse du besoin ?",
+    "synonymes": ["Phase de cadrage", "Analyse initiale", "Compréhension du besoin"],
+    "response": "Oui. Une bonne compréhension du besoin est essentielle pour éviter les mauvaises décisions techniques et livrer une solution utile."
+  },
+  {
+    "id": 36,
+    "category": "Processus",
+    "question": "Pouvez-vous proposer une solution technique avant de développer ?",
+    "synonymes": ["Proposition technique", "Architecture", "Conseil avant développement"],
+    "response": "Oui. Je peux d'abord proposer une solution, une structure technique, un découpage du projet et une estimation du périmètre avant l'implémentation."
+  },
+  {
+    "id": 37,
+    "category": "Processus",
+    "question": "Faites-vous des itérations et des retours avec le client ?",
+    "synonymes": ["Feedback client", "Étapes de validation", "Allers-retours"],
+    "response": "Oui. Je privilégie un travail progressif avec validations intermédiaires pour ajuster le résultat au besoin réel du client."
+  },
+  {
+    "id": 38,
+    "category": "Processus",
+    "question": "Pouvez-vous travailler avec un cahier des charges ?",
+    "synonymes": ["Spécifications", "Document de besoin", "Brief détaillé"],
+    "response": "Oui. Si vous avez déjà un cahier des charges, je peux l'analyser et proposer une réponse technique adaptée."
+  },
+  {
+    "id": 39,
+    "category": "Délais",
+    "question": "Combien de temps faut-il pour créer un site ?",
+    "synonymes": ["Délai de création", "Temps de développement", "Combien de jours ?"],
+    "response": "Le délai dépend du périmètre, du niveau de personnalisation et des fonctionnalités. Un site simple peut être rapide, tandis qu'une application plus complète demande davantage de temps."
+  },
+  {
+    "id": 40,
+    "category": "Délais",
+    "question": "Pouvez-vous livrer rapidement ?",
+    "synonymes": ["Urgence", "Livraison rapide", "Projet urgent"],
+    "response": "Oui, selon ma disponibilité et la complexité du projet. Le plus simple est de préciser votre échéance pour évaluer ce qui est réaliste."
+  },
+  {
+    "id": 41,
+    "category": "Délais",
+    "question": "Pouvez-vous travailler par phases ?",
+    "synonymes": ["Projet en étapes", "Livraison progressive", "Découpage en phases"],
+    "response": "Oui. Il est souvent préférable de découper un projet en phases claires afin de sécuriser le travail et d'avancer progressivement."
+  },
+  {
+    "id": 42,
+    "category": "Tarifs",
+    "question": "Quels sont vos tarifs ?",
+    "synonymes": ["Vos prix", "Combien ça coûte ?", "Tarification"],
+    "response": "Le tarif dépend du besoin, du périmètre, du délai, de la complexité technique et du niveau d'accompagnement attendu. Je peux proposer une estimation après une courte discussion sur le projet."
+  },
+  {
+    "id": 43,
+    "category": "Tarifs",
+    "question": "Pouvez-vous faire un devis ?",
+    "synonymes": ["Demander un devis", "Estimation de prix", "Proposition commerciale"],
+    "response": "Oui. Si vous me décrivez votre besoin, je peux vous orienter vers une estimation ou une proposition plus structurée."
+  },
+  {
+    "id": 44,
+    "category": "Tarifs",
+    "question": "Le devis est-il gratuit ?",
+    "synonymes": ["Consultation gratuite", "Premier échange gratuit", "Coût du devis"],
+    "response": "Le premier échange pour comprendre le besoin peut être simple et direct. Ensuite, selon le niveau d'analyse attendu, je peux préciser le cadre d'une estimation ou d'un accompagnement."
+  },
+  {
+    "id": 45,
+    "category": "Tarifs",
+    "question": "Pouvez-vous vous adapter à un budget limité ?",
+    "synonymes": ["Petit budget", "Budget serré", "Solution selon budget"],
+    "response": "Oui, dans la mesure du possible. On peut souvent définir un périmètre prioritaire, puis avancer par étapes pour rester cohérent avec le budget disponible."
+  },
+  {
+    "id": 46,
+    "category": "Freelance",
+    "question": "Êtes-vous disponible pour une mission freelance ?",
+    "synonymes": ["Mission freelance", "Disponible pour travailler", "Prenez-vous des missions ?"],
+    "response": "Oui, selon la charge en cours. Je peux intervenir sur une mission ponctuelle, un accompagnement progressif ou un projet plus complet."
+  },
+  {
+    "id": 47,
+    "category": "Freelance",
+    "question": "Travaillez-vous avec des entreprises comme avec des particuliers ?",
+    "synonymes": ["Clients entreprises", "Clients particuliers", "À qui proposez-vous vos services ?"],
+    "response": "Oui. Je peux travailler avec des entreprises, des indépendants, des porteurs de projet ou des particuliers selon la nature du besoin."
+  },
+  {
+    "id": 48,
+    "category": "Freelance",
+    "question": "Pouvez-vous rejoindre un projet comme renfort technique ?",
+    "synonymes": ["Renfort ponctuel", "Support technique", "Rejoindre une équipe"],
+    "response": "Oui. Je peux intervenir comme renfort sur un projet existant pour aider sur un besoin précis, une correction, un audit ou une évolution."
+  },
+  {
+    "id": 49,
+    "category": "Support",
+    "question": "Pouvez-vous faire de la maintenance après livraison ?",
+    "synonymes": ["Maintenance", "Suivi après projet", "Support après mise en ligne"],
+    "response": "Oui. Je peux proposer un suivi, des corrections, des mises à jour ou un accompagnement après la livraison selon les besoins."
+  },
+  {
+    "id": 50,
+    "category": "Support",
+    "question": "Pouvez-vous corriger des problèmes après mise en ligne ?",
+    "synonymes": ["Bug après livraison", "Correction post-livraison", "Support après déploiement"],
+    "response": "Oui. Si un problème apparaît après mise en ligne, je peux l'analyser et proposer une correction adaptée."
+  },
+  {
+    "id": 51,
+    "category": "Support",
+    "question": "Pouvez-vous accompagner une équipe technique ?",
+    "synonymes": ["Accompagnement équipe", "Support pour développeurs", "Coaching technique"],
+    "response": "Oui. Je peux accompagner une équipe sur des sujets de code, de structuration, de débogage, de revue ou de choix techniques."
+  },
+  {
+    "id": 52,
+    "category": "Mobile",
+    "question": "Pouvez-vous adapter un site pour mobile ?",
+    "synonymes": ["Version mobile", "Responsive mobile", "Optimisation téléphone"],
+    "response": "Oui. Je peux adapter ou améliorer un site pour qu'il fonctionne correctement sur mobile, avec une navigation plus claire et une meilleure lisibilité."
+  },
+  {
+    "id": 53,
+    "category": "Mobile",
+    "question": "Pouvez-vous transformer un site en application mobile simple ?",
+    "synonymes": ["Application mobile à partir d'un site", "WebView", "Version app d'un site"],
+    "response": "Oui, selon le projet. Une application mobile simple peut parfois être construite autour d'une base web existante, avec un niveau d'intégration adapté au besoin."
+  },
+  {
+    "id": 54,
+    "category": "Sécurité",
+    "question": "Prenez-vous en compte la sécurité dans vos projets ?",
+    "synonymes": ["Sécurité applicative", "Projet sécurisé", "Bonnes pratiques sécurité"],
+    "response": "Oui. La sécurité fait partie de mes priorités, que ce soit pour la structure du code, les accès, les formulaires, les API ou l'infrastructure."
+  },
+  {
+    "id": 55,
+    "category": "Sécurité",
+    "question": "Pouvez-vous renforcer la sécurité d'un site existant ?",
+    "synonymes": ["Audit sécurité web", "Sécuriser un site", "Renforcer la sécurité"],
+    "response": "Oui. Je peux analyser un site ou une application pour identifier les points de risque et proposer des améliorations techniques adaptées."
+  },
+  {
+    "id": 56,
+    "category": "Contact",
+    "question": "Comment puis-je vous contacter ?",
+    "synonymes": ["Coordonnées", "Votre contact", "Comment vous joindre ?"],
+    "response": "Vous pouvez me contacter par email à rogerfrumence@gmail.com, par téléphone au +243 847649171, via WhatsApp ou sur LinkedIn."
+  },
+  {
+    "id": 57,
+    "category": "Contact",
+    "question": "Avez-vous WhatsApp ?",
+    "synonymes": ["Contacter sur WhatsApp", "WhatsApp disponible", "Numéro WhatsApp"],
+    "response": "Oui. Vous pouvez me joindre sur WhatsApp via le lien wa.me/243847649171."
+  },
+  {
+    "id": 58,
+    "category": "Contact",
+    "question": "Avez-vous LinkedIn ?",
+    "synonymes": ["Profil LinkedIn", "Votre LinkedIn", "Contacter sur LinkedIn"],
+    "response": "Oui. Mon profil LinkedIn est disponible à l'adresse linkedin.com/in/roger-frumence-37ba39387."
+  },
+  {
+    "id": 59,
+    "category": "Contact",
+    "question": "Quel est votre email ?",
+    "synonymes": ["Adresse email", "Votre mail", "Email de contact"],
+    "response": "Mon email de contact est rogerfrumence@gmail.com."
+  },
+  {
+    "id": 60,
+    "category": "Contact",
+    "question": "Quel est votre numéro de téléphone ?",
+    "synonymes": ["Votre téléphone", "Numéro d'appel", "Téléphone de contact"],
+    "response": "Vous pouvez me joindre par téléphone au +243 847649171."
+  },
+  {
+    "id": 61,
+    "category": "Localisation",
+    "question": "Dans quel fuseau horaire travaillez-vous ?",
+    "synonymes": ["Fuseau horaire", "Timezone", "Heure locale"],
+    "response": "Je suis basé sur le fuseau UTC+2. Je peux toutefois m'adapter autant que possible pour collaborer avec des clients situés dans d'autres zones horaires."
+  },
+  {
+    "id": 62,
+    "category": "Accompagnement",
+    "question": "Pouvez-vous m'aider sur un projet déjà en difficulté ?",
+    "synonymes": ["Projet bloqué", "Projet en retard", "Besoin d'aide sur projet existant"],
+    "response": "Oui. Je peux intervenir pour analyser la situation, identifier les blocages, proposer des priorités et contribuer à relancer le projet de manière plus claire."
+  },
+  {
+    "id": 63,
+    "category": "Accompagnement",
+    "question": "Pouvez-vous auditer mon code ?",
+    "synonymes": ["Audit de code", "Revue de code", "Analyse technique du code"],
+    "response": "Oui. Je peux réaliser un audit de code pour relever les problèmes de structure, de performance, de sécurité, de maintenabilité ou de logique métier."
+  },
+  {
+    "id": 64,
+    "category": "Accompagnement",
+    "question": "Pouvez-vous faire du refactoring ?",
+    "synonymes": ["Refactoriser un projet", "Améliorer le code", "Nettoyage du code"],
+    "response": "Oui. Je peux refactoriser un projet pour rendre le code plus lisible, plus stable, plus maintenable et mieux organisé."
+  },
+  {
+    "id": 65,
+    "category": "Accompagnement",
+    "question": "Pouvez-vous faire du conseil technique ?",
+    "synonymes": ["Consultation technique", "Conseil IT", "Avis technique"],
+    "response": "Oui. Je peux intervenir en amont d'un projet ou sur un besoin précis pour proposer une orientation technique, des choix d'architecture ou une priorisation."
+  },
+  {
+    "id": 66,
+    "category": "Valeurs",
+    "question": "Quelles sont vos valeurs de travail ?",
+    "synonymes": ["Vos principes", "Votre approche", "Votre philosophie de travail"],
+    "response": "Je privilégie un travail utile, propre et maintenable. Mes priorités sont la clarté, la transparence, la qualité d'exécution, la performance, la sécurité et l'adaptation au besoin réel du client."
+  },
+  {
+    "id": 67,
+    "category": "Valeurs",
+    "question": "Qu'est-ce qui compte le plus dans vos projets ?",
+    "synonymes": ["Vos priorités", "Ce qui compte pour vous", "Votre exigence"],
+    "response": "Ce qui compte le plus, c'est de livrer une solution réellement utile, lisible, performante et durable, plutôt qu'une solution seulement esthétique ou rapide à produire."
+  },
+  {
+    "id": 68,
+    "category": "Collaboration",
+    "question": "Comment démarrer un projet avec vous ?",
+    "synonymes": ["Commencer un projet", "Démarrage de collaboration", "Première étape"],
+    "response": "Le plus simple est de me contacter avec une brève description de votre besoin, de vos objectifs, de votre délai et de votre budget si vous en avez déjà une idée. À partir de là, je peux vous orienter sur la meilleure suite."
+  },
+  {
+    "id": 69,
+    "category": "Collaboration",
+    "question": "Quelles informations faut-il vous envoyer pour commencer ?",
+    "synonymes": ["Informations nécessaires", "Que dois-je préparer ?", "Brief de départ"],
+    "response": "Pour bien démarrer, vous pouvez m'envoyer l'objectif du projet, les fonctionnalités attendues, le public visé, le délai souhaité, votre budget approximatif et tout exemple ou référence utile."
+  },
+  {
+    "id": 70,
+    "category": "Collaboration",
+    "question": "Pouvez-vous m'orienter même si mon besoin n'est pas encore clair ?",
+    "synonymes": ["Je ne sais pas encore exactement", "Besoin flou", "Aide pour cadrer le projet"],
+    "response": "Oui. Si votre besoin n'est pas encore totalement clair, je peux vous aider à le structurer, à identifier les priorités et à transformer l'idée initiale en projet plus concret."
+  }
+]

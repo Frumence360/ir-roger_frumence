@@ -1,0 +1,435 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Portfolio Ir Frumence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+    .login-box { max-width: 400px; margin: 15vh auto; padding: 2rem; background: #1e293b; border-radius: 16px; }
+    .login-box h1 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .login-box input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #fff; margin-bottom: 1rem; }
+    .login-box button { width: 100%; padding: 0.75rem; background: #0ea5e9; border: none; border-radius: 8px; color: #fff; font-weight: 600; cursor: pointer; }
+    .login-box button:hover { background: #0284c7; }
+    .error { color: #f87171; font-size: 0.875rem; margin-top: 0.5rem; }
+    .admin-layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #1e293b; padding: 1.5rem; }
+    .sidebar a { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; color: #94a3b8; text-decoration: none; border-radius: 8px; margin-bottom: 0.25rem; }
+    .sidebar a:hover, .sidebar a.active { background: #334155; color: #fff; }
+    .main { flex: 1; padding: 2rem; overflow-y: auto; }
+    .card { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .card h2 { font-size: 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat { background: #1e293b; padding: 1.25rem; border-radius: 12px; text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: #0ea5e9; }
+    .stat-label { font-size: 0.875rem; color: #94a3b8; margin-top: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #334155; font-size: 0.875rem; }
+    th { color: #94a3b8; font-weight: 500; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: #94a3b8; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #fff; }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .btn { padding: 0.6rem 1.25rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.875rem; }
+    .btn-primary { background: #0ea5e9; color: #fff; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-success { background: #10b981; color: #fff; margin-top: 1rem; }
+    .btn-success:hover { background: #059669; }
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tab { padding: 0.5rem 1rem; background: #334155; border: none; border-radius: 8px; color: #94a3b8; cursor: pointer; font-size: 0.875rem; }
+    .tab:hover, .tab.active { background: #0ea5e9; color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .project-item, .skill-item { background: #0f172a; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #334155; }
+    .logout { margin-top: auto; color: #f87171 !important; }
+  </style>
+</head>
+<body>
+  <div id="login-page" class="login-box">
+    <h1><i class="fas fa-lock"></i> Connexion Admin</h1>
+    <form id="login-form">
+      <div id="step-password">
+        <input type="password" id="password" placeholder="Mot de passe" required autocomplete="current-password">
+      </div>
+      <div id="step-2fa" class="hidden">
+        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #94a3b8;">Authentification Ã  double facteur requise.</p>
+        <input type="text" id="totp-code" placeholder="Code 6 chiffres (ex: 123456)" pattern="[0-9]{6}" autocomplete="one-time-code">
+      </div>
+      <div id="login-error" class="error hidden"></div>
+      <button type="submit" id="login-btn">Se connecter</button>
+    </form>
+  </div>
+
+  <div id="admin-page" class="admin-layout hidden">
+    <aside class="sidebar">
+      <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem;"><i class="fas fa-user-shield"></i> Admin</h3>
+      <a href="#" class="nav-link active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Tableau de bord</a>
+      <a href="#" class="nav-link" data-tab="content"><i class="fas fa-edit"></i> Modifier le contenu</a>
+      <a href="#" class="nav-link" data-tab="password"><i class="fas fa-key"></i> Changer le mot de passe</a>
+      <a href="#" class="logout" id="logout"><i class="fas fa-sign-out-alt"></i> DÃ©connexion</a>
+    </aside>
+    <main class="main">
+      <div id="tab-dashboard" class="tab-panel active">
+        <h1 style="margin-bottom: 1.5rem;">Tableau de bord</h1>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="stat-total">-</div>
+            <div class="stat-label">Visiteurs total</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-today">-</div>
+            <div class="stat-label">Aujourd'hui</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="stat-week">-</div>
+            <div class="stat-label">Cette semaine</div>
+          </div>
+        </div>
+        <div class="card">
+          <h2><i class="fas fa-users"></i> Visiteurs rÃ©cents</h2>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Page</th><th>IP</th><th>Source</th></tr>
+              </thead>
+              <tbody id="visitors-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-content" class="tab-panel">
+        <h1 style="margin-bottom: 1rem;">Modifier le contenu</h1>
+        <p style="color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem;">Les modifications s'appliquent immÃ©diatement sur le site et les applications mobiles.</p>
+        <div class="tabs">
+          <button class="tab active" data-section="hero">Accueil</button>
+          <button class="tab" data-section="about">Ã€ propos</button>
+          <button class="tab" data-section="projects">Projets</button>
+          <button class="tab" data-section="skills">CompÃ©tences</button>
+          <button class="tab" data-section="contact">Contact</button>
+        </div>
+        <form id="content-form">
+          <div id="section-hero" class="tab-panel active">
+            <div class="form-group"><label>Titre</label><input name="hero.title" type="text"></div>
+            <div class="form-group"><label>Nom</label><input name="hero.name" type="text"></div>
+            <div class="form-group"><label>Sous-titre</label><input name="hero.subtitle" type="text"></div>
+          </div>
+          <div id="section-about" class="tab-panel">
+            <div class="form-group"><label>Paragraphe 1</label><textarea name="about.p1"></textarea></div>
+            <div class="form-group"><label>Paragraphe 2</label><textarea name="about.p2"></textarea></div>
+            <div class="form-group"><label>Stat 1 (ex: 20+)</label><input name="about.s1n" type="text"></div>
+            <div class="form-group"><label>Stat 1 label</label><input name="about.s1l" type="text"></div>
+            <div class="form-group"><label>Stat 2</label><input name="about.s2n" type="text"></div>
+            <div class="form-group"><label>Stat 2 label</label><input name="about.s2l" type="text"></div>
+            <div class="form-group"><label>Stat 3</label><input name="about.s3n" type="text"></div>
+            <div class="form-group"><label>Stat 3 label</label><input name="about.s3l" type="text"></div>
+          </div>
+          <div id="section-projects" class="tab-panel">
+            <div id="projects-list"></div>
+            <button type="button" class="btn btn-primary" onclick="addProject()" style="margin-top: 1rem;"><i class="fas fa-plus"></i> Ajouter un projet</button>
+          </div>
+          <div id="section-skills" class="tab-panel">
+            <div id="skills-list"></div>
+          </div>
+          <div id="section-contact" class="tab-panel">
+            <div class="form-group"><label>Email</label><input name="contact.email" type="email"></div>
+            <div class="form-group"><label>TÃ©lÃ©phone</label><input name="contact.phone" type="text"></div>
+            <div class="form-group"><label>Lieu</label><input name="contact.location" type="text"></div>
+            <div class="form-group"><label>ID Formspree</label><input name="formspreeId" type="text" placeholder="xzdjwdkw"></div>
+          </div>
+          <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Enregistrer</button>
+        </form>
+      </div>
+
+      <div id="tab-password" class="tab-panel">
+        <h1 style="margin-bottom: 1rem;">SÃ©curitÃ© & Mot de passe</h1>
+
+        <div class="card" style="max-width: 500px; margin-bottom: 2rem;">
+          <h2><i class="fas fa-key"></i> Changer le mot de passe</h2>
+          <form id="password-form">
+            <div class="form-group"><label>Nouveau mot de passe</label><input type="password" name="newPassword" minlength="8" required></div>
+            <button type="submit" class="btn btn-primary">Mettre Ã  jour</button>
+          </form>
+        </div>
+
+        <div class="card" style="max-width: 500px;">
+          <h2><i class="fas fa-shield-alt"></i> Double Authentification (2FA)</h2>
+          <div id="2fa-status-container" style="margin-bottom: 1rem;">
+            <p>Statut : <strong id="2fa-status-text">Chargement...</strong></p>
+          </div>
+
+          <div id="2fa-setup-container" class="hidden" style="background: #0f172a; padding: 1rem; border-radius: 8px;">
+            <p style="margin-bottom: 1rem; font-size: 0.9rem;">1. Scannez ce QR Code avec Google Authenticator ou Authy :</p>
+            <div style="text-align: center; margin-bottom: 1rem;"><img id="2fa-qr" src="" alt="QR Code" style="background: white; padding: 10px; border-radius: 8px; width: 200px; height: 200px;"></div>
+            <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">2. Entrez le code gÃ©nÃ©rÃ© pour confirmer :</p>
+            <input type="text" id="2fa-enable-code" placeholder="Ex: 123456" class="form-group" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; margin-bottom: 1rem;" pattern="[0-9]{6}">
+            <button type="button" class="btn btn-success" id="btn-confirm-2fa">Activer la 2FA</button>
+            <button type="button" class="btn" style="background:#475569; color:white; margin-left: 0.5rem;" onclick="load2FAStatus()">Annuler</button>
+          </div>
+
+          <div id="2fa-actions">
+            <button type="button" class="btn btn-primary" id="btn-setup-2fa">Configurer la 2FA</button>
+            <button type="button" class="btn hidden" style="background: #f87171; color: white;" id="btn-disable-2fa">DÃ©sactiver la 2FA</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API = '/api';
+    let token = sessionStorage.getItem('adminToken');
+
+    window.renderProjects = function(projects) {
+      const pl = document.getElementById('projects-list');
+      pl.innerHTML = projects.map((p, i) => `
+        <div class="project-item" data-i="${i}">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <strong>Projet ${i + 1}</strong>
+            <button type="button" class="btn" style="background: #f87171; color: white; padding: 0.3rem 0.6rem;" onclick="removeProject(${i})"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="form-group"><label>Titre</label><input name="p${i}.title" value="${(p.title || '').replace(/"/g, '&quot;')}"></div>
+          <div class="form-group"><label>Description</label><textarea name="p${i}.desc">${p.description || ''}</textarea></div>
+          <div class="form-group"><label>Lien dÃ©mo</label><input name="p${i}.demo" value="${p.demo || ''}"></div>
+          <div class="form-group"><label>Lien code source</label><input name="p${i}.repo" value="${p.repo || ''}"></div>
+          <div class="form-group"><label>Image (chemin)</label><input name="p${i}.image" value="${p.image || ''}"></div>
+        </div>
+      `).join('');
+    };
+
+    window.getProjectsFromDOM = function() {
+      const form = document.getElementById('content-form');
+      const projs = [];
+      document.querySelectorAll('.project-item').forEach(el => {
+        const i = el.dataset.i;
+        projs.push({
+          title: form.querySelector(`[name="p${i}.title"]`)?.value || '',
+          description: form.querySelector(`[name="p${i}.desc"]`)?.value || '',
+          demo: form.querySelector(`[name="p${i}.demo"]`)?.value || '',
+          repo: form.querySelector(`[name="p${i}.repo"]`)?.value || '',
+          image: form.querySelector(`[name="p${i}.image"]`)?.value || 'images/ecom.png'
+        });
+      });
+      return projs;
+    };
+
+    window.addProject = function() {
+      const projs = window.getProjectsFromDOM();
+      projs.push({ title: 'Nouveau Projet', description: '', demo: '#', repo: '#', image: 'images/ecom.png' });
+      window.renderProjects(projs);
+    };
+
+    window.removeProject = function(index) {
+      if (!confirm('Supprimer ce projet ?')) return;
+      const projs = window.getProjectsFromDOM();
+      projs.splice(index, 1);
+      window.renderProjects(projs);
+    };
+
+    function escapeHtml(unsafe) {
+      return (unsafe || '').toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function api(url, opts = {}) {
+      const headers = { 'Content-Type': 'application/json', ...opts.headers };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return fetch(API + url, { ...opts, headers }).then(r => r.json());
+    }
+
+    let tempToken = null;
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      document.getElementById('login-error').classList.add('hidden');
+
+      if (!tempToken) {
+        const res = await api('/admin/login', { method: 'POST', body: JSON.stringify({ password: document.getElementById('password').value }) });
+        if (res.error) {
+          document.getElementById('login-error').textContent = res.error;
+          document.getElementById('login-error').classList.remove('hidden');
+        } else if (res.require2FA) {
+          tempToken = res.tempToken;
+          document.getElementById('step-password').classList.add('hidden');
+          document.getElementById('step-2fa').classList.remove('hidden');
+          document.getElementById('totp-code').required = true;
+          document.getElementById('totp-code').focus();
+          document.getElementById('login-btn').textContent = 'VÃ©rifier le code';
+        } else {
+          token = res.token;
+          sessionStorage.setItem('adminToken', token);
+          showAdmin();
+        }
+      } else {
+        const res = await api('/admin/verify-2fa', { method: 'POST', body: JSON.stringify({ tempToken, code: document.getElementById('totp-code').value }) });
+        if (res.error) {
+          document.getElementById('login-error').textContent = res.error;
+          document.getElementById('login-error').classList.remove('hidden');
+        } else {
+          token = res.token;
+          sessionStorage.setItem('adminToken', token);
+          showAdmin();
+        }
+      }
+    };
+
+    document.getElementById('logout').onclick = () => { token = null; tempToken = null; sessionStorage.removeItem('adminToken'); location.reload(); };
+
+    function showAdmin() {
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('admin-page').classList.remove('hidden');
+      loadStats();
+      loadContent();
+      load2FAStatus();
+    }
+
+    async function load2FAStatus() {
+      const res = await api('/admin/2fa/status');
+      document.getElementById('2fa-setup-container').classList.add('hidden');
+      document.getElementById('2fa-actions').classList.remove('hidden');
+
+      if (res.enabled) {
+        document.getElementById('2fa-status-text').innerHTML = '<span style="color: #10b981;">ActivÃ©e</span>';
+        document.getElementById('btn-setup-2fa').classList.add('hidden');
+        document.getElementById('btn-disable-2fa').classList.remove('hidden');
+      } else {
+        document.getElementById('2fa-status-text').innerHTML = '<span style="color: #f87171;">DÃ©sactivÃ©e</span>';
+        document.getElementById('btn-setup-2fa').classList.remove('hidden');
+        document.getElementById('btn-disable-2fa').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('btn-setup-2fa').onclick = async () => {
+      const res = await api('/admin/2fa/setup');
+      document.getElementById('2fa-qr').src = res.qr;
+      document.getElementById('2fa-actions').classList.add('hidden');
+      document.getElementById('2fa-setup-container').classList.remove('hidden');
+    };
+
+    document.getElementById('btn-confirm-2fa').onclick = async () => {
+      const res = await api('/admin/2fa/enable', { method: 'POST', body: JSON.stringify({ code: document.getElementById('2fa-enable-code').value }) });
+      if (res.error) return alert(res.error);
+      alert('Double authentification activÃ©e avec succÃ¨s !');
+      document.getElementById('2fa-enable-code').value = '';
+      load2FAStatus();
+    };
+
+    document.getElementById('btn-disable-2fa').onclick = async () => {
+      if (!confirm('Voulez-vous vraiment dÃ©sactiver la 2FA ? Cela diminue la sÃ©curitÃ©.')) return;
+      await api('/admin/2fa/disable', { method: 'POST' });
+      alert('2FA dÃ©sactivÃ©e avec succÃ¨s.');
+      load2FAStatus();
+    };
+
+    async function loadStats() {
+      const s = await api('/admin/stats');
+      document.getElementById('stat-total').textContent = s.total;
+      document.getElementById('stat-today').textContent = s.today;
+      document.getElementById('stat-week').textContent = s.week;
+      const tbody = document.getElementById('visitors-table');
+      tbody.innerHTML = (s.recent || []).map(v => `
+        <tr>
+          <td>${new Date(v.date).toLocaleString('fr-FR')}</td>
+          <td>${escapeHtml(v.page || '/')}</td>
+          <td>${escapeHtml(v.ip)}</td>
+          <td>${escapeHtml(v.referrer || '-').substring(0, 40)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4">Aucun visiteur</td></tr>';
+    }
+
+    async function loadContent() {
+      const c = await api('/content');
+      document.querySelector('[name="hero.title"]').value = c.hero?.title || '';
+      document.querySelector('[name="hero.name"]').value = c.hero?.name || '';
+      document.querySelector('[name="hero.subtitle"]').value = c.hero?.subtitle || '';
+      document.querySelector('[name="about.p1"]').value = c.about?.paragraphs?.[0] || '';
+      document.querySelector('[name="about.p2"]').value = c.about?.paragraphs?.[1] || '';
+      const stats = c.about?.stats || [];
+      document.querySelector('[name="about.s1n"]').value = stats[0]?.number || '';
+      document.querySelector('[name="about.s1l"]').value = stats[0]?.label || '';
+      document.querySelector('[name="about.s2n"]').value = stats[1]?.number || '';
+      document.querySelector('[name="about.s2l"]').value = stats[1]?.label || '';
+      document.querySelector('[name="about.s3n"]').value = stats[2]?.number || '';
+      document.querySelector('[name="about.s3l"]').value = stats[2]?.label || '';
+      document.querySelector('[name="contact.email"]').value = c.contact?.email || '';
+      document.querySelector('[name="contact.phone"]').value = c.contact?.phone || '';
+      document.querySelector('[name="contact.location"]').value = c.contact?.location || '';
+      document.querySelector('[name="formspreeId"]').value = c.formspreeId || '';
+
+      window.renderProjects(c.projects || []);
+
+      const icons = ['fab fa-html5', 'fab fa-css3-alt', 'fab fa-js', 'fab fa-react', 'fab fa-node', 'fab fa-python'];
+      const sl = document.getElementById('skills-list');
+      sl.innerHTML = (c.skills || []).map((s, i) => `
+        <div class="skill-item" data-i="${i}">
+          <div class="form-group"><label>Nom</label><input name="s${i}.name" value="${(s.name || '').replace(/"/g, '&quot;')}"></div>
+          <div class="form-group"><label>Niveau (0-100)</label><input name="s${i}.level" type="number" min="0" max="100" value="${s.level || 0}"></div>
+          <input type="hidden" name="s${i}.icon" value="${(s.icon || icons[i] || 'fab fa-html5').replace(/"/g, '&quot;')}">
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.onclick = (e) => { e.preventDefault(); document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active')); document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active')); document.getElementById('tab-' + a.dataset.tab).classList.add('active'); a.classList.add('active'); };
+    });
+
+    document.querySelectorAll('#tab-content .tab').forEach(t => {
+      t.onclick = () => { document.querySelectorAll('#tab-content .tab-panel').forEach(p => p.classList.remove('active')); document.querySelectorAll('#tab-content .tab').forEach(tb => tb.classList.remove('active')); document.getElementById('section-' + t.dataset.section).classList.add('active'); t.classList.add('active'); };
+    });
+
+    document.getElementById('content-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const curContent = await api('/content');
+
+      const projects = window.getProjectsFromDOM();
+      const skills = [];
+      document.querySelectorAll('.skill-item').forEach(el => {
+        const i = el.dataset.i;
+        skills.push({
+          name: form.querySelector(`[name="s${i}.name"]`)?.value || '',
+          level: parseInt(form.querySelector(`[name="s${i}.level"]`)?.value || 0),
+          icon: form.querySelector(`[name="s${i}.icon"]`)?.value || curContent?.skills?.[i]?.icon || 'fab fa-html5'
+        });
+      });
+      const updates = {
+        hero: { title: form.querySelector('[name="hero.title"]').value, name: form.querySelector('[name="hero.name"]').value, subtitle: form.querySelector('[name="hero.subtitle"]').value },
+        about: {
+          paragraphs: [form.querySelector('[name="about.p1"]').value, form.querySelector('[name="about.p2"]').value],
+          stats: [
+            { number: form.querySelector('[name="about.s1n"]').value, label: form.querySelector('[name="about.s1l"]').value },
+            { number: form.querySelector('[name="about.s2n"]').value, label: form.querySelector('[name="about.s2l"]').value },
+            { number: form.querySelector('[name="about.s3n"]').value, label: form.querySelector('[name="about.s3l"]').value }
+          ]
+        },
+        projects,
+        skills,
+        contact: {
+          email: form.querySelector('[name="contact.email"]').value,
+          phone: form.querySelector('[name="contact.phone"]').value,
+          location: form.querySelector('[name="contact.location"]').value
+        },
+        formspreeId: form.querySelector('[name="formspreeId"]').value
+      };
+      await api('/admin/content', { method: 'PUT', body: JSON.stringify(updates) });
+      alert('Contenu enregistrÃ© ! Les modifications sont visibles sur le site.');
+    };
+
+    document.getElementById('password-form').onsubmit = async (e) => {
+      e.preventDefault();
+      await api('/admin/password', { method: 'POST', body: JSON.stringify({ newPassword: e.target.newPassword.value }) });
+      alert('Mot de passe mis Ã  jour.');
+      e.target.reset();
+    };
+
+    if (token) fetch(API + '/admin/stats', { headers: { Authorization: 'Bearer ' + token } }).then(r => { if (r.ok) showAdmin(); else { token = null; localStorage.removeItem('adminToken'); } }).catch(() => { token = null; localStorage.removeItem('adminToken'); });
+  </script>
+</body>
+</html>

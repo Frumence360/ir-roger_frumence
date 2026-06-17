@@ -1,6 +1,18 @@
 // Appliquer la configuration (js/config.js)
 (function applyConfig() {
   if (typeof CONFIG === 'undefined') return;
+
+  function setProjectLink(link, url) {
+    if (!link) return;
+    const hasUrl = typeof url === 'string' && url.trim() && url.trim() !== '#';
+    link.style.display = hasUrl ? '' : 'none';
+    if (hasUrl) {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }
+
   const form = document.getElementById('contact-form');
   if (form && CONFIG.formspreeId && CONFIG.formspreeId !== 'YOUR_FORM_ID') {
     form.action = `https://formspree.io/f/${CONFIG.formspreeId}`;
@@ -9,16 +21,8 @@
     if (CONFIG.projects && CONFIG.projects[i]) {
       const demo = card.querySelector('[data-project-demo]');
       const repo = card.querySelector('[data-project-repo]');
-      if (demo) {
-        demo.href = CONFIG.projects[i].demo;
-        demo.target = '_blank';
-        demo.rel = 'noopener';
-      }
-      if (repo) {
-        repo.href = CONFIG.projects[i].repo;
-        repo.target = '_blank';
-        repo.rel = 'noopener';
-      }
+      setProjectLink(demo, CONFIG.projects[i].demo);
+      setProjectLink(repo, CONFIG.projects[i].repo);
     }
   });
 })();
@@ -146,3 +150,46 @@ projectCards.forEach(card => {
     card.style.transition = 'opacity 0.5s, transform 0.5s';
     projectObserver.observe(card);
 });
+
+/* ═════════════════════════════════════════════════════════════════════════
+   🤖 GESTION DU BOUTON FLOTTANT CHATBOT
+   ═════════════════════════════════════════════════════════════════════════ */
+
+(function initChatbot() {
+    const floatingBtn = document.getElementById('chatbot-floating-btn');
+    const chatbotModal = document.getElementById('chatbot-modal');
+    const closeBtn = document.getElementById('close-chatbot-btn');
+
+    if (!floatingBtn || !chatbotModal || !closeBtn) return;
+
+    // Ouvrir le modal au clic sur le bouton flottant
+    floatingBtn.addEventListener('click', () => {
+        chatbotModal.classList.add('active');
+    });
+
+    // Fermer le modal au clic sur le bouton de fermeture
+    closeBtn.addEventListener('click', () => {
+        chatbotModal.classList.remove('active');
+    });
+
+    // Fermer le modal en cliquant en dehors du contenu
+    chatbotModal.addEventListener('click', (e) => {
+        if (e.target === chatbotModal) {
+            chatbotModal.classList.remove('active');
+        }
+    });
+
+    // Fermer le modal avec la touche Échap
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && chatbotModal.classList.contains('active')) {
+            chatbotModal.classList.remove('active');
+        }
+    });
+
+    window.addEventListener('message', (e) => {
+        if (e.origin !== window.location.origin) return;
+        if (e.data?.type === 'close-chatbot') {
+            chatbotModal.classList.remove('active');
+        }
+    });
+})();

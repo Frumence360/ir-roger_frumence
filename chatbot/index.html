@@ -1,0 +1,652 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUZMAN - Assistant Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --shell: #08051d;
+            --line: rgba(255, 255, 255, 0.08);
+            --primary: #5538ff;
+            --primary-dark: #3c25d9;
+            --accent: #ff5edb;
+            --warm: #ffb56b;
+            --text-soft: #d9d4ff;
+            --text-muted: #9189b6;
+            --bubble-bot: #1a1544;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            background: var(--shell);
+            color: #ffffff;
+            font-family: "Space Grotesk", Arial, sans-serif;
+        }
+
+        button,
+        textarea {
+            font: inherit;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .chat-app {
+            width: 100%;
+            height: 100vh;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--shell);
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .chat-header {
+            min-height: 190px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 82% 62%, var(--warm) 0 11%, rgba(255,181,107,0.86) 16%, transparent 34%),
+                radial-gradient(circle at 84% 28%, var(--accent) 0 10%, transparent 35%),
+                linear-gradient(135deg, #2d59ff 0%, #6038ff 50%, #ea4cf0 100%);
+        }
+
+        .chat-header-left {
+            display: contents;
+        }
+
+        .back-btn {
+            display: none;
+        }
+
+        .menu-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        .menu-btn:hover,
+        .menu-btn:focus-visible {
+            background: rgba(255,255,255,0.26);
+            transform: scale(1.04);
+        }
+
+        .bot-avatar {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 14px 28px rgba(19, 8, 84, 0.18);
+            overflow: hidden;
+        }
+
+        .assistant-photo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .chat-header-text strong {
+            display: block;
+            font-size: 1.45rem;
+            line-height: 1.1;
+            letter-spacing: 0;
+        }
+
+        .chat-header-text span {
+            display: block;
+            max-width: 265px;
+            margin-top: 12px;
+            color: rgba(255,255,255,0.88);
+            font-size: 0.78rem;
+            line-height: 1.65;
+        }
+
+        .chat-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: var(--shell);
+        }
+
+        .messages {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-height: 0;
+            padding: 24px 22px 18px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.18) transparent;
+        }
+
+        .message {
+            max-width: 100%;
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+
+        .message.user {
+            width: min(78%, 250px);
+            align-self: flex-end;
+        }
+
+        .message.bot {
+            width: min(88%, 285px);
+            align-self: flex-start;
+        }
+
+        .bubble {
+            padding: 13px 15px;
+            border-radius: 9px;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.16);
+        }
+
+        .bubble.user {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .bubble.bot {
+            background: var(--bubble-bot);
+            color: #f4f1ff;
+        }
+
+        .bot-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 36px minmax(0, 1fr);
+            align-items: end;
+            gap: 10px;
+            padding-top: 18px;
+        }
+
+        .bot-row::before {
+            content: "GUZMAN";
+            position: absolute;
+            top: 0;
+            left: 46px;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .bot-row-avatar {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff, #cec6ff);
+            color: var(--primary);
+        }
+
+        .bubble-time {
+            display: block;
+            margin-top: 7px;
+            color: var(--text-muted);
+            font-size: 0.67rem;
+            text-align: right;
+        }
+
+        .bot-text p {
+            margin-top: 8px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 18px 16px;
+            overflow-x: auto;
+        }
+
+        .quick-btn {
+            flex: 0 0 auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.055);
+            color: var(--text-soft);
+            cursor: pointer;
+            font-size: 0.72rem;
+            padding: 8px 10px;
+            white-space: nowrap;
+        }
+
+        .composer {
+            padding: 14px 18px 16px;
+            border-top: 1px solid var(--line);
+            background: #090620;
+        }
+
+        .composer-bar {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr) 28px 40px;
+            align-items: end;
+            gap: 9px;
+        }
+
+        .icon-btn,
+        .send-btn {
+            display: grid;
+            place-items: center;
+            border: 0;
+            background: transparent;
+            color: var(--text-soft);
+            cursor: pointer;
+        }
+
+        .icon-btn {
+            width: 28px;
+            height: 32px;
+        }
+
+        .message-input {
+            width: 100%;
+            max-height: 120px;
+            padding: 8px 0 4px;
+            resize: none;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #ffffff;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .message-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .send-btn:hover,
+        .send-btn:focus-visible {
+            transform: scale(1.05);
+            background: var(--primary-dark);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .svg-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .loading .bubble {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            min-height: 38px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            animation: pulse 0.9s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        @keyframes pulse {
+            0%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 0.45;
+            }
+            40% {
+                transform: translateY(-3px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 0;
+                background: var(--shell);
+            }
+
+            .chat-app {
+                width: 100%;
+                height: 100dvh;
+                min-height: 0;
+                border: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body role="none">
+    <main class="chat-app" role="main">
+        <header class="chat-header">
+            <div class="chat-header-left">
+                <button class="back-btn" aria-label="Retour" type="button">
+                    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/><path d="M9 12h10"/></svg>
+                </button>
+                <div class="bot-avatar" aria-hidden="true">
+                    <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                </div>
+                <div class="chat-header-text">
+                    <strong>GUZMAN</strong>
+                    <span>Votre assistant support pour discuter naturellement de vos projets et demandes.</span>
+                </div>
+            </div>
+            <button class="menu-btn" aria-label="Fermer" type="button">
+                <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+        </header>
+
+        <section class="chat-body">
+            <div class="messages" id="messages" role="log" aria-live="polite">
+                <div class="message user">
+                    <div class="bubble user">
+
+                        <span class="bubble-time"></span>
+                    </div>
+                </div>
+
+                <div class="message bot">
+                    <div class="bot-row">
+                        <div class="bot-row-avatar" aria-hidden="true">
+                            <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                        </div>
+                        <div class="bubble bot">
+                            Bonjour, je suis <b>GUZMAN</b>, votre assistant support. Je peux vous accompagner sur votre projet web, vos questions de portfolio ou vos demandes de contact.
+                            <span class="bubble-time">Just Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions" role="group" aria-label="Actions rapides">
+                <button class="quick-btn" type="button" data-question="Quels sont vos services ?">Vos services</button>
+                <button class="quick-btn" type="button" data-question="Pouvez-vous crÃ©er un site web pour mon entreprise ?">CrÃ©er un site</button>
+                <button class="quick-btn" type="button" data-question="Comment vous contacter ?">Prendre contact</button>
+            </div>
+
+            <div class="composer" role="form" aria-label="Envoyer un message">
+                <div class="composer-bar">
+                    <button class="icon-btn" type="button" aria-label="Emoji">
+                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><path d="M9 10h.01M15 10h.01"/></svg>
+                    </button>
+                    <div class="input-shell">
+                        <label for="messageInput" class="sr-only">Ecrivez votre message</label>
+                        <textarea class="message-input" id="messageInput" placeholder="Reply ..." rows="1"></textarea>
+                    </div>
+                    <button class="icon-btn" type="button" aria-label="Joindre une image">
+                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+                    </button>
+                    <button class="send-btn" id="sendBtn" title="Envoyer" aria-label="Envoyer" type="button">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const messagesContainer = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const closeBtn = document.querySelector('.menu-btn');
+        const quickButtons = document.querySelectorAll('[data-question]');
+        const conversationHistory = [];
+        let jwtToken = null;
+
+        function autoResize() {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + 'px';
+        }
+
+        function getTimeLabel() {
+            return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function botAvatar() {
+            return `
+                <div class="bot-row-avatar" aria-hidden="true">
+                    <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                </div>
+            `;
+        }
+
+        function formatBotContent(content) {
+            const paragraphs = String(content)
+                .split(/\n+/)
+                .map((part) => part.trim())
+                .filter(Boolean);
+
+            if (!paragraphs.length) return '';
+
+            return `
+                <div class="bot-text">
+                    ${paragraphs.map((part, index) => index === 0
+                        ? `<span>${escapeHtml(part)}</span>`
+                        : `<p>${escapeHtml(part)}</p>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        function addUserMessage(content) {
+            const div = document.createElement('div');
+            div.className = 'message user';
+            div.innerHTML = `
+                <div class="bubble user">
+                    ${escapeHtml(content)}
+                    <span class="bubble-time">${getTimeLabel()}</span>
+                </div>
+            `;
+            messagesContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function addBotMessage(content) {
+            const div = document.createElement('div');
+            div.className = 'message bot';
+            div.innerHTML = `
+                <div class="bot-row">
+                    ${botAvatar()}
+                    <div class="bubble bot">
+                        ${formatBotContent(content)}
+                        <span class="bubble-time">${getTimeLabel()}</span>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function showLoading() {
+            const div = document.createElement('div');
+            div.className = 'message bot loading';
+            div.id = 'loading-' + Date.now();
+            div.setAttribute('role', 'status');
+            div.setAttribute('aria-label', "Le bot est en train d'ecrire");
+            div.innerHTML = `
+                <div class="bot-row">
+                    ${botAvatar()}
+                    <div class="bubble bot"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                </div>
+            `;
+            messagesContainer.appendChild(div);
+            scrollToBottom();
+            return div.id;
+        }
+
+        function removeLoading(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function scrollToBottom() {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function closeChatbot() {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'close-chatbot' }, window.location.origin);
+                return;
+            }
+
+            window.history.back();
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            addUserMessage(message);
+            conversationHistory.push({ role: 'user', content: message });
+            messageInput.value = '';
+            autoResize();
+            sendBtn.disabled = true;
+
+            const loadingId = showLoading();
+
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (jwtToken) headers.Authorization = `Bearer ${jwtToken}`;
+
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        message,
+                        history: conversationHistory.slice(-8)
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erreur API ${response.status}`);
+                }
+
+                const data = await response.json();
+                removeLoading(loadingId);
+
+                if (data.token) {
+                    jwtToken = data.token;
+                    console.log('Token JWT recu et stocke');
+                }
+
+                const answer = data.response || 'Une erreur est survenue. Veuillez reessayer.';
+                addBotMessage(answer);
+                conversationHistory.push({ role: 'assistant', content: answer });
+            } catch (err) {
+                console.error('Erreur:', err);
+                removeLoading(loadingId);
+                const fallback = 'Erreur de connexion. Veuillez reessayer.';
+                addBotMessage(fallback);
+                conversationHistory.push({ role: 'assistant', content: fallback });
+            }
+
+            sendBtn.disabled = false;
+            messageInput.focus();
+        }
+
+        messageInput.addEventListener('input', autoResize);
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        sendBtn.addEventListener('click', sendMessage);
+        closeBtn.addEventListener('click', closeChatbot);
+
+        quickButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                messageInput.value = button.dataset.question;
+                autoResize();
+                messageInput.focus();
+            });
+        });
+
+        messageInput.focus();
+        autoResize();
+        scrollToBottom();
+    </script>
+</body>
+</html>

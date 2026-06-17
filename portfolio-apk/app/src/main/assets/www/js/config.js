@@ -5,21 +5,21 @@
  * Formspree : https://formspree.io → Créez un formulaire gratuit, copiez l'ID
  */
 const CONFIG = {
-  formspreeId: 'YOUR_FORM_ID',
+  formspreeId: 'xzdjwdkw',
 
   // [démo en ligne, code source GitHub]
   projects: [
     {
-      demo: 'https://example.com/ecommerce',
-      repo: 'https://github.com/yourusername/ecommerce'
+      demo: 'https://kamayi-sarl.vercel.app/',
+      repo: '#'
     },
     {
-      demo: 'https://example.com/dashboard',
-      repo: 'https://github.com/yourusername/dashboard'
+      demo: '#',
+      repo: '#'
     },
     {
-      demo: 'https://example.com/infra',
-      repo: 'https://github.com/yourusername/infra'
+      demo: '#',
+      repo: '#'
     }
   ]
 };

@@ -1,6 +1,12 @@
 # Dependencies
 node_modules/
 
+# Runtime data
+server/data/db.json
+server/server.out.log
+server/server.err.log
+server/__pycache__/
+
 # Build outputs
 portfolio-apk/app/build/
 portfolio-apk/build/
@@ -8,10 +14,12 @@ portfolio_flutter/build/
 *.apk
 *.aab
 *.idsig
+*.mp4
 
 # Secrets (ne jamais committer)
 *.jks
 *.keystore
+*.env
 
 # IDE
 .idea/
@@ -24,9 +32,21 @@ Thumbs.db
 
 # Flutter
 portfolio_flutter/.dart_tool/
+portfolio_flutter/.flutter-plugins
+portfolio_flutter/.flutter-plugins-dependencies
 portfolio_flutter/.packages
 portfolio_flutter/pubspec.lock
 
 # Gradle
 .gradle/
 portfolio-apk/.gradle/
+portfolio-apk/local.properties
+portfolio_flutter/android/.gradle/
+portfolio_flutter/android/.kotlin/
+portfolio_flutter/android/local.properties
+
+# Nested local repo
+portfolio_ir_frumence/
+
+# Local cleanup staging
+_a_deplacer_non_importants/

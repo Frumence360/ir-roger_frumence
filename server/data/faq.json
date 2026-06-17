@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "category": "À Propos",
+    "question": "Qui est Ir Frumence ?",
+    "synonymes": [
+      "Qui êtes-vous ?",
+      "C'est qui Ir Frumence ?",
+      "Présentez-vous",
+      "Parlez-moi de vous",
+      "À propos de vous"
+    ],
+    "response": "Je suis Ir Frumence, administrateur réseaux et développeur full stack basé à Kolwezi, en RDC. J'accompagne mes clients sur des projets web, des interfaces modernes, des dashboards et des sujets d'infrastructure réseau, avec une attention particulière à la qualité du code, à la performance et à la clarté de l'expérience utilisateur."
+  },
+  {
+    "id": 2,
+    "category": "Services",
+    "question": "Quels sont vos services ?",
+    "synonymes": [
+      "Que proposez-vous ?",
+      "Que faites-vous ?",
+      "Quels services offrez-vous ?",
+      "Vos spécialités",
+      "Dans quoi pouvez-vous m'aider ?"
+    ],
+    "response": "Je propose principalement le développement de sites web et d'applications, la conception d'interfaces, la création de dashboards, l'administration réseau, la sécurisation d'infrastructures et l'accompagnement technique sur des projets existants. J'adapte ensuite la solution au besoin réel du client."
+  },
+  {
+    "id": 3,
+    "category": "À Propos",
+    "question": "Quelle est votre expérience ?",
+    "synonymes": [
+      "Combien d'années d'expérience avez-vous ?",
+      "Votre expérience",
+      "Depuis quand travaillez-vous ?",
+      "Quel est votre niveau d'expérience ?"
+    ],
+    "response": "J'ai plus de 3 ans d'expérience et j'ai travaillé sur plus de 20 projets, avec plus de 15 clients satisfaits. Mon expérience couvre le développement web moderne, les interfaces responsives, les dashboards et l'administration réseau."
+  },
+  {
+    "id": 4,
+    "category": "Compétences",
+    "question": "Quelles sont vos compétences techniques ?",
+    "synonymes": [
+      "Vos compétences",
+      "Vos technologies",
+      "Ce que vous savez faire",
+      "Votre niveau technique",
+      "Quelles technologies maîtrisez-vous ?",
+      "Quelles compétences avez-vous ?"
+    ],
+    "response": "Je travaille notamment avec HTML5, CSS3, JavaScript, React, Node.js et Python. J'utilise aussi des outils et technologies comme Express.js, PostgreSQL, MongoDB, Git et Docker. Plus largement, je peux intervenir sur le frontend, le backend, les APIs, les dashboards et l'infrastructure."
+  },
+  {
+    "id": 5,
+    "category": "Projets",
+    "question": "Quels genres de projets avez-vous réalisés ?",
+    "synonymes": [
+      "Montrez-moi vos projets",
+      "Vos projets",
+      "Votre portfolio",
+      "Exemples de projets",
+      "Quels types de projets faites-vous ?"
+    ],
+    "response": "J'ai réalisé des projets comme une application e-commerce, un dashboard analytique, des missions d'administration réseau et d'autres réalisations orientées performance, accessibilité et clarté. Le portfolio présente quelques exemples concrets de ce que je peux concevoir et livrer."
+  },
+  {
+    "id": 6,
+    "category": "E-commerce",
+    "question": "Pouvez-vous développer une boutique en ligne ?",
+    "synonymes": [
+      "Pouvez-vous créer un site e-commerce ?",
+      "E-commerce",
+      "Site de vente en ligne",
+      "Boutique en ligne",
+      "Shop online"
+    ],
+    "response": "Oui. Je peux développer une boutique en ligne avec catalogue, panier, tunnel de commande, paiement, espace d'administration et interface responsive. Le périmètre exact dépend de vos besoins, de votre budget et du niveau de personnalisation attendu."
+  },
+  {
+    "id": 7,
+    "category": "Réseaux",
+    "question": "Faites-vous de l'administration réseau ?",
+    "synonymes": [
+      "Administration réseau",
+      "Administration réseaux",
+      "Infrastructure IT",
+      "Configuration serveurs",
+      "Sécurité réseau",
+      "Maintenance réseau"
+    ],
+    "response": "Oui. J'interviens sur l'installation, la configuration, la sécurisation, l'audit et la maintenance d'infrastructures réseau. Cela peut inclure les pare-feu, les VPN, le monitoring, les serveurs et les bonnes pratiques de sécurité."
+  },
+  {
+    "id": 8,
+    "category": "Contact",
+    "question": "Comment vous contacter ?",
+    "synonymes": [
+      "Vos coordonnées",
+      "Votre email",
+      "Votre téléphone",
+      "Me contacter",
+      "Vous joindre",
+      "Comment puis-je vous écrire ?"
+    ],
+    "response": "Vous pouvez me contacter par email à rogerfrumence@gmail.com, par téléphone au +243 847649171, sur WhatsApp via wa.me/243847649171, ou sur LinkedIn à l'adresse linkedin.com/in/roger-frumence-37ba39387."
+  },
+  {
+    "id": 9,
+    "category": "Disponibilité",
+    "question": "Êtes-vous disponible pour des missions freelance ?",
+    "synonymes": [
+      "Travail freelance",
+      "Projet ponctuel",
+      "Êtes-vous disponible ?",
+      "Puis-je vous engager ?",
+      "Prenez-vous des missions ?"
+    ],
+    "response": "Oui, je suis disponible pour des missions freelance selon la charge en cours. Je peux intervenir sur un projet complet, un audit, une correction ciblée, un accompagnement technique ou un renfort ponctuel."
+  },
+  {
+    "id": 10,
+    "category": "Compétences",
+    "question": "Quelle est votre stack technologique ?",
+    "synonymes": [
+      "Votre stack",
+      "Technologies utilisées",
+      "Quels outils utilisez-vous ?",
+      "Frontend et backend",
+      "Votre environnement technique"
+    ],
+    "response": "Côté frontend, je travaille surtout avec HTML, CSS, JavaScript et React. Côté backend, j'utilise notamment Node.js, Express.js et Python. Pour les données et l'outillage, je peux travailler avec PostgreSQL, MongoDB, Git et Docker selon le contexte du projet."
+  },
+  {
+    "id": 11,
+    "category": "Développement",
+    "question": "Faites-vous du développement web responsive ?",
+    "synonymes": [
+      "Site responsive",
+      "Site mobile",
+      "Mobile friendly",
+      "Design adaptatif",
+      "Responsive design"
+    ],
+    "response": "Oui. Je conçois des interfaces adaptées aux mobiles, tablettes et ordinateurs. Mon objectif est d'obtenir un affichage clair, une bonne performance, une navigation simple et une expérience cohérente sur tous les formats d'écran."
+  },
+  {
+    "id": 12,
+    "category": "Projets",
+    "question": "Avez-vous déjà développé un dashboard analytique ?",
+    "synonymes": [
+      "Dashboard analytique",
+      "Visualisation de données",
+      "Analytics",
+      "Graphiques interactifs",
+      "Tableau de bord"
+    ],
+    "response": "Oui. J'ai déjà travaillé sur des dashboards analytiques avec visualisation de données, graphiques, filtres, indicateurs et interfaces orientées prise de décision. Je peux adapter ce type d'outil à des besoins métiers spécifiques."
+  },
+  {
+    "id": 13,
+    "category": "Localisation",
+    "question": "Où êtes-vous situé ?",
+    "synonymes": [
+      "Où êtes-vous ?",
+      "Votre localisation",
+      "Fuseau horaire",
+      "Zone horaire",
+      "Timezone"
+    ],
+    "response": "Je suis basé à Kolwezi, en République Démocratique du Congo, sur le fuseau UTC+2. Je peux néanmoins collaborer à distance avec des clients situés dans d'autres pays."
+  },
+  {
+    "id": 14,
+    "category": "Accompagnement",
+    "question": "Pouvez-vous m'aider sur un projet en cours ?",
+    "synonymes": [
+      "J'ai besoin d'aide",
+      "Consultation",
+      "Audit de code",
+      "Vous pouvez m'aider ?",
+      "Assistance technique",
+      "Aide sur projet existant"
+    ],
+    "response": "Oui. Je peux intervenir sur un projet existant pour du diagnostic, du débogage, du refactoring, de l'optimisation, de la sécurisation ou du conseil technique. Si vous m'expliquez brièvement le contexte, je peux vous orienter vers la meilleure approche."
+  },
+  {
+    "id": 15,
+    "category": "Valeurs",
+    "question": "Quelles sont vos valeurs de travail ?",
+    "synonymes": [
+      "Vos valeurs",
+      "Vos principes",
+      "Votre philosophie de travail",
+      "Votre approche",
+      "Ce qui compte pour vous"
+    ],
+    "response": "Je privilégie un travail propre, maintenable et utile. Mes priorités sont la transparence avec le client, la qualité d'exécution, la performance, l'accessibilité, la sécurité et la recherche d'une solution réellement adaptée au besoin."
+  }
+]

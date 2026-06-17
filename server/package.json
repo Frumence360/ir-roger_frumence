@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-admin-server",
+  "version": "1.0.0",
+  "description": "Backend admin pour le portfolio Ir Frumence",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.22.2",
+    "lowdb": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "speakeasy": "^2.0.0"
+  }
+}

@@ -49,9 +49,12 @@
             <h2 class="section-title">À propos de moi</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <img src="images/profil1.jpg" alt="Photo de profil Ir Frumence" class="profile-photo">
-                    <p>Je conçois et développe des sites web modernes, rapides et accessibles. J'aime transformer des idées en expériences numériques claires et efficaces.</p>
-                    <p>Mon objectif est de livrer un code maintenable et des interfaces soignées qui apportent une vraie valeur aux utilisateurs.</p>
+                    <img src="images/profil1.jpg" alt="Photo de profil Ir Frumence" class="profile-photo" loading="lazy">
+                    <p><strong>Passionné par l'architecture des systèmes et la création de solutions numériques</strong>, j'évolue à l'intersection de l'infrastructure réseau et du développement logiciel. Mon objectif est de concevoir des applications performantes tout en garantissant la solidité et la sécurité des systèmes qui les hébergent.</p>
+
+                    <p>En tant qu'ingénieur polyvalent, je me spécialise dans la création et la <strong>maintenance d'écosystèmes numériques robustes</strong>. Mon expertise en administration réseaux me permet de bâtir des bases solides, tandis que mes compétences en développement Full Stack me permettent de donner vie à des interfaces intuitives et réactives.</p>
+
+                    <p>Mon approche repose sur trois piliers : <strong>la sécurité, l'évolutivité et l'efficacité</strong>. J'accompagne les projets de A à Z, de la conception du code à la gestion de l'infrastructure, pour transformer les défis techniques en opportunités fluides pour les entreprises.</p>
                 </div>
                 <div class="about-stats">
                     <div class="stat">
@@ -75,46 +78,61 @@
         <div class="container">
             <h2 class="section-title">Mes compétences</h2>
             <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5</h3>
+                <!-- Développement Web (Bleu) -->
+                <div class="skill-card skill-web">
+                    <i class="fas fa-code"></i>
+                    <h3>HTML5 & CSS3</h3>
+                    <p>Design responsive & Interfaces modernes</p>
                     <div class="progress-bar">
                         <div class="progress" style="width: 95%"></div>
                     </div>
                 </div>
-                <div class="skill-card">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                    <div class="progress-bar">
-                        <div class="progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
+                <div class="skill-card skill-web">
+                    <i class="fab fa-react"></i>
+                    <h3>JS & React</h3>
+                    <p>Applications web dynamiques & SPA</p>
                     <div class="progress-bar">
                         <div class="progress" style="width: 85%"></div>
                     </div>
                 </div>
-                <div class="skill-card">
-                    <i class="fab fa-react"></i>
-                    <h3>React</h3>
+
+                <!-- Réseaux (Vert) -->
+                <div class="skill-card skill-network">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Admin Réseaux</h3>
+                    <p>Configuration Switch/Router, VLAN, VPN</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <!-- Télécoms & Systèmes (Gris/Bleu Foncé) -->
+                <div class="skill-card skill-telecom">
+                    <i class="fas fa-satellite-dish"></i>
+                    <h3>Télécoms</h3>
+                    <p>Infrastructures de communication & VoIP</p>
                     <div class="progress-bar">
                         <div class="progress" style="width: 80%"></div>
                     </div>
                 </div>
-                <div class="skill-card">
-                    <i class="fab fa-node"></i>
-                    <h3>Node.js</h3>
+
+                <!-- Sécurité (Orange/Rouge) -->
+                <div class="skill-card skill-security">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersécurité</h3>
+                    <p>Sécurisation réseaux & Audit de vulnérabilité</p>
                     <div class="progress-bar">
                         <div class="progress" style="width: 75%"></div>
                     </div>
                 </div>
-                <div class="skill-card">
-                    <i class="fab fa-python"></i>
-                    <h3>Python</h3>
+
+                <!-- Maintenance (Gris Acier) -->
+                <div class="skill-card skill-maintenance">
+                    <i class="fas fa-server"></i>
+                    <h3>Maintenance Systèmes</h3>
+                    <p>Windows/Linux Server, Virtualisation</p>
                     <div class="progress-bar">
-                        <div class="progress" style="width: 70%"></div>
+                        <div class="progress" style="width: 85%"></div>
                     </div>
                 </div>
             </div>
@@ -126,10 +144,10 @@
             <h2 class="section-title">Mes projets</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="images/ecom.png" alt="Application e-commerce">
+                    <img src="images/ecom.png" alt="Création des sites webs" loading="lazy">
                     <div class="project-info">
-                        <h3>Application E-commerce</h3>
-                        <p>Boutique en ligne responsive avec gestion du panier et des commandes.</p>
+                        <h3>Création des sites webs</h3>
+                        <p>Création de sites web modernes, rapides et adaptés aux besoins des entreprises.</p>
                         <div class="project-links">
                             <a href="#" data-project-demo class="btn-small">Voir le projet</a>
                             <a href="#" data-project-repo class="btn-small">Code source</a>
@@ -137,7 +155,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="images/img2.JPG" alt="Dashboard analytique">
+                    <img src="images/img2.JPG" alt="Dashboard analytique" loading="lazy">
                     <div class="project-info">
                         <h3>Dashboard Analytique</h3>
                         <p>Interface de visualisation de données avec graphiques interactifs.</p>
@@ -148,7 +166,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="images/infra.PNG" alt="Administration Réseaux">
+                    <img src="images/infra.PNG" alt="Administration Réseaux" loading="lazy">
                     <div class="project-info">
                         <h3>Administration Réseaux</h3>
                         <p>Installation, sécurisation, audit et maintenance des infrastructures Réseaux.</p>
@@ -168,13 +186,13 @@
             <div class="contact-content">
                 <div class="contact-info">
                     <h3>Restons en contact</h3>
-                    <p><i class="fas fa-envelope"></i> rogerfrumence@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> +243 847649171</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:rogerfrumence@gmail.com" style="text-decoration:none; color:inherit;">rogerfrumence@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+243847649171" style="text-decoration:none; color:inherit;">+243 847649171</a></p>
                     <p><i class="fas fa-map-marker-alt"></i> Kolwezi - RDC</p>
                     <div class="social-links">
                         <a href="https://wa.me/243847649171" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                         <a href="https://www.linkedin.com/in/roger-frumence-37ba39387?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" aria-label="X"><i class="fab fa-twitter"></i></a>
+                        <a href="https://x.com/rfrumence40212?s=11" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 <form class="contact-form" id="contact-form" action="#" method="POST">
@@ -194,6 +212,7 @@
     </footer>
 
     <script src="js/config.js"></script>
+    <script src="js/loader.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ $Targets = @(
     @{ Dest = "portfolio_flutter\assets\www" }
 )
 
-$Files = @("index.html", "css\style.css", "js\script.js", "js\config.js")
+$Files = @("index.html", "css\style.css", "js\script.js", "js\config.js", "js\loader.js")
 $Dirs = @("css", "js", "images")
 
 function Copy-Directory {

@@ -49,7 +49,7 @@
             <h2 class="section-title">À propos de moi</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <img src="images/profil1.jpg" alt="Photo de profil Ir Frumence" class="profile-photo">
+                    <img src="images/profil1.jpg" alt="Photo de profil Ir Frumence" class="profile-photo" loading="lazy">
                     <p>Je conçois et développe des sites web modernes, rapides et accessibles. J'aime transformer des idées en expériences numériques claires et efficaces.</p>
                     <p>Mon objectif est de livrer un code maintenable et des interfaces soignées qui apportent une vraie valeur aux utilisateurs.</p>
                 </div>
@@ -126,10 +126,10 @@
             <h2 class="section-title">Mes projets</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="images/ecom.png" alt="Application e-commerce">
+                    <img src="images/ecom.png" alt="Création des sites webs" loading="lazy">
                     <div class="project-info">
-                        <h3>Application E-commerce</h3>
-                        <p>Boutique en ligne responsive avec gestion du panier et des commandes.</p>
+                        <h3>Création des sites webs</h3>
+                        <p>Création de sites web modernes, rapides et adaptés aux besoins des entreprises.</p>
                         <div class="project-links">
                             <a href="#" data-project-demo class="btn-small">Voir le projet</a>
                             <a href="#" data-project-repo class="btn-small">Code source</a>
@@ -137,7 +137,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="images/img2.JPG" alt="Dashboard analytique">
+                    <img src="images/img2.JPG" alt="Dashboard analytique" loading="lazy">
                     <div class="project-info">
                         <h3>Dashboard Analytique</h3>
                         <p>Interface de visualisation de données avec graphiques interactifs.</p>
@@ -148,7 +148,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="images/infra.PNG" alt="Administration Réseaux">
+                    <img src="images/infra.PNG" alt="Administration Réseaux" loading="lazy">
                     <div class="project-info">
                         <h3>Administration Réseaux</h3>
                         <p>Installation, sécurisation, audit et maintenance des infrastructures Réseaux.</p>
@@ -193,7 +193,27 @@
         </div>
     </footer>
 
+    <!-- 🤖 Bouton Flottant Chatbot -->
+    <div id="chatbot-floating-btn" class="chatbot-floating-btn" title="Ouvrir le chatbot">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge">?</span>
+    </div>
+
+    <!-- 🤖 Modal Chatbot -->
+    <div id="chatbot-modal" class="chatbot-modal">
+        <div class="chatbot-modal-content">
+            <div class="chatbot-modal-header">
+                <h2>Support - Chatbot FAQ</h2>
+                <button class="close-btn" id="close-chatbot-btn">&times;</button>
+            </div>
+            <div class="chatbot-modal-body">
+                <iframe id="chatbot-iframe" src="/chatbot" title="Chatbot FAQ"></iframe>
+            </div>
+        </div>
+    </div>
+
     <script src="js/config.js"></script>
+    <script src="js/loader.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
