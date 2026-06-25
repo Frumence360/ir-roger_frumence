@@ -397,7 +397,7 @@
                     <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/><path d="M9 12h10"/></svg>
                 </button>
                 <div class="bot-avatar" aria-hidden="true">
-                    <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                    <img class="assistant-photo" src="../images/profil1.jpg" alt="">
                 </div>
                 <div class="chat-header-text">
                     <strong>GUZMAN</strong>
@@ -421,7 +421,7 @@
                 <div class="message bot">
                     <div class="bot-row">
                         <div class="bot-row-avatar" aria-hidden="true">
-                            <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                            <img class="assistant-photo" src="../images/profil1.jpg" alt="">
                         </div>
                         <div class="bubble bot">
                             Bonjour, je suis <b>GUZMAN</b>, votre assistant support. Je peux vous accompagner sur votre projet web, vos questions de portfolio ou vos demandes de contact.
@@ -465,6 +465,7 @@
         const quickButtons = document.querySelectorAll('[data-question]');
         const conversationHistory = [];
         let jwtToken = null;
+        let localFaqCache = null;
 
         function autoResize() {
             messageInput.style.height = 'auto';
@@ -478,7 +479,7 @@
         function botAvatar() {
             return `
                 <div class="bot-row-avatar" aria-hidden="true">
-                    <img class="assistant-photo" src="/images/profil1.jpg" alt="">
+                    <img class="assistant-photo" src="../images/profil1.jpg" alt="">
                 </div>
             `;
         }
@@ -574,6 +575,82 @@
                 .replace(/'/g, '&#039;');
         }
 
+        function normalizeText(text) {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^\w\s]/g, '')
+                .trim();
+        }
+
+        function calculateSimilarity(textA, textB) {
+            const a = normalizeText(textA);
+            const b = normalizeText(textB);
+
+            if (!a || !b) return 0;
+            if (a === b) return 1;
+            if (a.includes(b) || b.includes(a)) return 0.8;
+
+            const wordsA = new Set(a.split(/\s+/).filter(Boolean));
+            const wordsB = new Set(b.split(/\s+/).filter(Boolean));
+            const common = [...wordsA].filter((word) => wordsB.has(word));
+
+            return common.length / Math.max(wordsA.size, wordsB.size);
+        }
+
+        async function loadLocalFaq() {
+            if (localFaqCache) return localFaqCache;
+
+            try {
+                const response = await fetch('../server/data/faq.json', { cache: 'no-store' });
+                if (response.ok) {
+                    localFaqCache = await response.json();
+                    return localFaqCache;
+                }
+            } catch (err) {
+                console.warn('FAQ locale indisponible:', err);
+            }
+
+            localFaqCache = [
+                {
+                    question: 'Comment vous contacter ?',
+                    synonymes: ['contact', 'email', 'telephone', 'whatsapp', 'vous joindre'],
+                    response: 'Vous pouvez contacter Ir Frumence par email a rogerfrumence@gmail.com, par telephone au +243 847649171 ou via WhatsApp: wa.me/243847649171.'
+                },
+                {
+                    question: 'Quels sont vos services ?',
+                    synonymes: ['services', 'que faites vous', 'site web', 'application', 'reseau'],
+                    response: 'Ir Frumence propose le developpement de sites web et applications, la creation de dashboards, ainsi que l administration, l audit et la securisation reseau.'
+                },
+                {
+                    question: 'Qui est Ir Frumence ?',
+                    synonymes: ['presentation', 'a propos', 'qui etes vous'],
+                    response: 'Ir Frumence est administrateur reseaux et developpeur full stack base a Kolwezi, en RDC.'
+                }
+            ];
+            return localFaqCache;
+        }
+
+        async function getLocalFaqAnswer(message) {
+            const faq = await loadLocalFaq();
+            let bestItem = null;
+            let bestScore = 0.45;
+
+            faq.forEach((item) => {
+                const candidates = [item.question, ...(Array.isArray(item.synonymes) ? item.synonymes : [])];
+                candidates.forEach((candidate) => {
+                    const score = calculateSimilarity(message, candidate);
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestItem = item;
+                    }
+                });
+            });
+
+            return bestItem?.response || 'Je ne trouve pas encore de reponse precise a cette question. Vous pouvez contacter directement Ir Frumence par email a rogerfrumence@gmail.com ou sur WhatsApp au +243 847649171.';
+        }
+
         async function sendMessage() {
             const message = messageInput.value.trim();
             if (!message) return;
@@ -617,7 +694,7 @@
             } catch (err) {
                 console.error('Erreur:', err);
                 removeLoading(loadingId);
-                const fallback = 'Erreur de connexion. Veuillez reessayer.';
+                const fallback = await getLocalFaqAnswer(message);
                 addBotMessage(fallback);
                 conversationHistory.push({ role: 'assistant', content: fallback });
             }
